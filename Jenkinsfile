@@ -56,7 +56,8 @@
     echo 'El pipeline falló. Revisa la fase en rojo.'
     }
     always {
-    // Limpia el workspace al terminar cleanWs(deleteDirs: true, notFailBuild: true)
+      // Limpia el workspace al terminar
+      cleanWs(deleteDirs: true, notFailBuild: true)
     }
   }
 }
