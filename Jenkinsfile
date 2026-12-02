@@ -1,9 +1,12 @@
  pipeline {
     agent any
     options {
-        // Conserva solo las últimas 10 ejecuciones buildDiscarder(logRotator(numToKeepStr: '10'))
-        // Cancela la ejecución si supera los 15 minutos timeout(time: 15, unit: 'MINUTES')
-        // Muestra la hora en cada línea del log timestamps() 
+        // Conserva solo las últimas 10 ejecuciones
+     buildDiscarder(logRotator(numToKeepStr: '10'))
+        // Cancela la ejecución si supera los 15 minutos
+     timeout(time: 15, unit: 'MINUTES')
+        // Muestra la hora en cada línea del log
+     timestamps() 
     }
     stages {
         stage('1. Verificar Entorno') {
@@ -55,5 +58,5 @@
     always {
     // Limpia el workspace al terminar cleanWs(deleteDirs: true, notFailBuild: true)
     }
-        }
+  }
 }
