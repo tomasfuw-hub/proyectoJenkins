@@ -39,8 +39,8 @@
             }
             post { 
                 success {
-                    // Guarda el .jar generado en Jenkins para poder descargarlo archiveArtifacts
-                    artifacts: 'target/*.jar', fingerprint: true, allowEmptyArchive: true
+                    // Guarda el .jar generado en Jenkins para poder descargarlo
+                    archiveArtifacts artifacts: 'target/*.jar', fingerprint: true, allowEmptyArchive: true
                 }
             }
         }
